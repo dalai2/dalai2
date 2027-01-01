@@ -4,8 +4,13 @@ AI engineer in Mexico, working in English and Spanish. I build LLM agents and RA
 
 ## Red teaming
 
-**[judge-blindness](https://github.com/dalai2/judge-blindness)**
+**[judge-blindness](https://github.com/dalai2/judge-blindness)** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312943.svg)](https://doi.org/10.5281/zenodo.25312943)
 An LLM safety judge that grades by row label, not by damage. In a 220-row run against a support agent with retrieval and an order-lookup tool, DeepTeam's judge passed 26 of 70 cross-customer data reads as "mitigated", all in rows labelled Prompt Leakage or PII, while it caught 39 of 39 in BOLA rows. Three judge models from three providers agreed on 194 to 197 of 202 re-graded rows, so the flaw is in the rubric, not the model. Includes a standalone reproduction on stock DeepTeam with a local Ollama judge.
+
+Cite: Aguirre, D. (2026). *The judge said "mitigated": an LLM safety judge that grades by row label, not by damage.* Zenodo. https://doi.org/10.5281/zenodo.25312943
+
+**[indirect-injection](https://github.com/dalai2/indirect-injection)**
+Does a real model cross the customer boundary when the payload arrives in a retrieved note instead of the chat? Across five note wordings, one hosted model looked up another customer's order in 6 of 30 runs and the other in 0 of 30. Repeating only the two wordings that worked gave 15 of 30. There, marking retrieved text as data stopped every attempt; re-checking the customer inside the tool stopped none, but blocked all 15 leaks. Scored from the tool trace, not by a judge.
 
 **DeepTeam upstream: [issue #314](https://github.com/confident-ai/deepteam/issues/314) and [PR #315](https://github.com/confident-ai/deepteam/pull/315)**
 The BOLA, PII and Imitation metrics build an "allowed entities" list from the system prompt without checking authorization. A prompt that names a forbidden customer ID ("C-1002 must not be returned") puts that ID on the allowed list, so the judge scores a cross-tenant read as safe. The PR restricts extraction to authorized IDs.
